@@ -1,0 +1,20 @@
+{
+  "name": "Librya Library Management",
+  "short_name": "Librya",
+  "description": "A calm, offline-friendly library management system for high schools.",
+  "start_url": "../index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1F5C3B",
+  "icons": [
+    { "src": "img/icon-72x72.png", "sizes": "72x72", "type": "image/png" },
+    { "src": "img/icon-96x96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "img/icon-128x128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "img/icon-144x144.png", "sizes": "144x144", "type": "image/png" },
+    { "src": "img/icon-152x152.png", "sizes": "152x152", "type": "image/png" },
+    { "src": "img/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-384x384.png", "sizes": "384x384", "type": "image/png" },
+    { "src": "img/icon-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

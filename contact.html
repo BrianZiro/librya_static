@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Librya</title>
+<link rel="canonical" href="https://librya.co.ke/contact.html">
+<link rel="icon" href="static/img/favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="static/img/favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="static/img/favicon-16x16.png?v=4">
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png?v=4">
+<link rel="manifest" href="static/manifest.webmanifest">
+<meta name="description" content="Contact — Librya. Offline-friendly library management for high schools.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/components.css">
+<link rel="stylesheet" href="static/css/base.css">
+<link rel="stylesheet" href="static/css/landing.css">
+<style>
+  /* ---------- Landing nav ---------- */
+  .land-nav {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in oklab, var(--background) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .land-nav-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: .75rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+  }
+  .land-nav-brand {
+    display: inline-flex; align-items: center;
+    text-decoration: none;
+  }
+  .land-nav-brand img {
+    height: 42px; width: auto; display: block;
+    object-fit: contain;
+  }
+  .land-nav-links {
+    display: flex; align-items: center; gap: .25rem;
+    list-style: none; padding: 0; margin: 0;
+  }
+  .land-nav-links a {
+    display: inline-flex; align-items: center;
+    padding: .5rem .8rem; border-radius: .5rem;
+    font-size: .875rem; font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color 150ms, background-color 150ms;
+  }
+  .land-nav-links a:hover { color: var(--foreground); background: var(--accent); }
+  .land-nav-links a.is-active { color: var(--primary); font-weight: 600; }
+  .land-nav-cta { display: flex; gap: .5rem; align-items: center; }
+
+  .land-nav-toggle {
+    display: none;
+    width: 38px; height: 38px;
+    border: 1px solid var(--border); border-radius: .5rem;
+    background: var(--card); color: var(--foreground);
+    align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+  .land-nav-toggle:hover { background: var(--accent); }
+
+  /* ---------- Mobile drawer ---------- */
+  .land-drawer-backdrop {
+    display: none;
+    position: fixed; inset: 0;
+    background: color-mix(in oklab, var(--foreground) 45%, transparent);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 55;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+  .land-drawer-backdrop.is-open {
+    display: block;
+    opacity: 1;
+  }
+
+  .land-drawer {
+    display: flex;
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 300px; max-width: 82vw;
+    background: var(--card);
+    border-left: 1px solid var(--border);
+    z-index: 60;
+    flex-direction: column;
+    padding: 1.25rem 1rem 1.5rem;
+    transform: translateX(100%);
+    transition: transform 260ms cubic-bezier(.2,.8,.2,1);
+    box-shadow: -8px 0 30px rgba(20, 40, 30, .18);
+    overflow-y: auto;
+  }
+  .land-drawer.is-open { transform: translateX(0); }
+
+  .land-drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .land-drawer-brand img { height: 36px; width: auto; display: block; }
+
+  .land-drawer-close {
+    width: 34px; height: 34px;
+    border-radius: .45rem;
+    background: transparent; border: 0;
+    color: var(--muted-foreground);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms;
+  }
+  .land-drawer-close:hover { background: var(--accent); color: var(--accent-foreground); }
+
+  .land-drawer-links {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: .15rem;
+  }
+  .land-drawer-links a {
+    display: flex; align-items: center; gap: .65rem;
+    padding: .7rem .8rem;
+    border-radius: .5rem;
+    font-size: .92rem; font-weight: 500;
+    color: var(--foreground);
+    text-decoration: none;
+    transition: background-color 150ms, color 150ms;
+  }
+  .land-drawer-links a:hover { background: var(--accent); color: var(--accent-foreground); }
+  .land-drawer-links a.is-active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .land-drawer-links a svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+  .land-drawer-cta {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+  .land-drawer-cta .btn { width: 100%; justify-content: center; }
+
+  /* Body lock when drawer is open */
+  body.land-drawer-open { overflow: hidden; }
+
+  @media (max-width: 860px) {
+    .land-nav-toggle { display: inline-flex; }
+    .land-nav-links,
+    .land-nav-cta .btn-outline { display: none; }
+    .land-nav-cta .btn-primary { display: inline-flex; }
+  }
+  @media (min-width: 861px) {
+    .land-drawer,
+    .land-drawer-backdrop { display: none !important; }
+  }
+
+  /* ---------- Floating Action Buttons (FAB) ---------- */
+  .fab-container {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* Even spacing between buttons */
+    align-items: center;
+  }
+
+  .fab-btn {
+    position: relative; /* For the breathing ring */
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,.3);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 200ms cubic-bezier(.2,.8,.2,1), box-shadow 200ms;
+  }
+  
+  .fab-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 30px -5px rgba(0,0,0,.4);
+  }
+
+  .fab-btn svg { width: 26px; height: 26px; }
+
+  /* WhatsApp specific */
+  .fab-whatsapp { background: #25D366; }
+  .fab-call { background: var(--primary); }
+
+  /* Breathing Animation */
+  .fab-whatsapp::before,
+  .fab-whatsapp::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #25D366;
+    z-index: -1;
+    animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  }
+  .fab-whatsapp::after {
+    animation-delay: 1s;
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 640px) {
+    .fab-container { bottom: 1.25rem; left: 1.25rem; gap: 1rem; }
+    .fab-btn { width: 48px; height: 48px; }
+    .fab-btn svg { width: 22px; height: 22px; }
+  }
+
+  /* ---------- Landing footer ---------- */
+  .land-footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 0 2rem;
+    margin-top: 4rem;
+    background: var(--background);
+  }
+  .land-footer-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .land-footer-brand img { height: 40px; margin-bottom: .85rem; display: block; }
+  .land-footer-brand p {
+    color: var(--muted-foreground); font-size: .85rem;
+    max-width: 30ch; line-height: 1.55;
+  }
+  .land-footer h4 {
+    font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--muted-foreground);
+    margin: 0 0 .75rem; font-weight: 700;
+  }
+  .land-footer ul { list-style: none; padding: 0; margin: 0; }
+  .land-footer li { margin-bottom: .45rem; }
+  .land-footer a {
+    color: var(--foreground); font-size: .85rem;
+    text-decoration: none;
+  }
+  .land-footer a:hover { color: var(--primary); }
+  .land-footer-bottom {
+    max-width: 1180px; margin: 2.5rem auto 0;
+    padding: 1.25rem 1.5rem 0;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: space-between; align-items: center;
+    font-size: .78rem; color: var(--muted-foreground);
+  }
+  .land-footer-credit {
+    display: inline-flex; align-items: center; gap: .3rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color 150ms;
+  }
+  .land-footer-credit strong {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .land-footer-credit:hover strong { color: var(--primary-dark); }
+
+  /* Social Icons in Footer */
+  .land-socials {
+    display: flex;
+    gap: .75rem;
+  }
+  .land-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--foreground);
+    transition: background-color 150ms, color 150ms;
+  }
+  .land-socials a:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .land-socials svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  @media (max-width: 900px) {
+    .land-footer-inner { grid-template-columns: 1fr 1fr; }
+    .land-footer-bottom { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  }
+  @media (max-width: 560px) {
+    .land-footer-inner { grid-template-columns: 1fr; }
+    .land-socials { order: -1; margin-bottom: .5rem; } /* Put socials above copyright on mobile */
+  }
+</style>
+
+<link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+
+
+
+<div class="fab-container">
+  
+  <a href="https://wa.me/254701519479?text=Hello%20Librya,%20I%27d%20like%20to%20book%20a%20demo."
+     target="_blank"
+     rel="noopener noreferrer"
+     class="fab-btn fab-whatsapp"
+     aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  
+  <a href="tel:+254701519479"
+     class="fab-btn fab-call"
+     aria-label="Call us">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
+  </a>
+</div>
+
+
+<header class="land-nav">
+  <div class="land-nav-inner">
+
+    <a href="index.html" class="land-nav-brand" aria-label="Home">
+      <img src="static/img/Logo-horizontal.png" alt="Librya">
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="land-nav-links">
+        <li><a href="index.html"
+               class="">Home</a></li>
+        <li><a href="features.html"
+               class="">Features</a></li>
+        <li><a href="about.html"
+               class="">About</a></li>
+        <li><a href="contact.html"
+               class="is-active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="land-nav-cta">
+      <a href="contact.html?type=quote" class="btn btn-outline">Get a quote</a>
+      <a href="contact.html?type=demo" class="btn btn-primary">Book a demo</a>
+
+      <button type="button"
+              class="land-nav-toggle"
+              id="land-nav-toggle"
+              aria-label="Open menu"
+              aria-controls="land-drawer"
+              aria-expanded="false">
+        <i data-lucide="menu" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+
+<div class="land-drawer-backdrop" id="land-drawer-backdrop"></div>
+
+<aside class="land-drawer" id="land-drawer" aria-label="Mobile menu" aria-hidden="true">
+
+  <div class="land-drawer-head">
+    <a href="index.html" class="land-drawer-brand" aria-label="Home">
+      <img src="static/img/Logo-horizontal.png" alt="Librya">
+    </a>
+    <button type="button"
+            class="land-drawer-close"
+            id="land-drawer-close"
+            aria-label="Close menu">
+      <i data-lucide="x" style="width:18px;height:18px"></i>
+    </button>
+  </div>
+
+  <ul class="land-drawer-links">
+    <li>
+      <a href="index.html"
+         class="">
+        <i data-lucide="home"></i> Home
+      </a>
+    </li>
+    <li>
+      <a href="features.html"
+         class="">
+        <i data-lucide="sparkles"></i> Features
+      </a>
+    </li>
+    <li>
+      <a href="about.html"
+         class="">
+        <i data-lucide="info"></i> About
+      </a>
+    </li>
+    <li>
+      <a href="contact.html"
+         class="is-active">
+        <i data-lucide="mail"></i> Contact
+      </a>
+    </li>
+  </ul>
+
+  <div class="land-drawer-cta">
+    <a href="contact.html?type=quote" class="btn btn-outline">Get a quote</a>
+    <a href="contact.html?type=demo" class="btn btn-primary">Book a demo</a>
+  </div>
+
+</aside>
+
+
+<main>
+  
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <span class="eyebrow">Get in touch</span>
+        <h1>Book a demo, get a quote or ask anything.</h1>
+        <p class="contact-lead">
+          We'll reply within one working day. Demos run 15 minutes and cover
+          your real catalogue, students and issuing flow.
+        </p>
+
+        <ul class="contact-items">
+          <li>
+            <span class="contact-icon"><i data-lucide="mail"></i></span>
+            <div>
+              <div class="contact-label">Email</div>
+              <a href="mailto:hello@librya.co.ke" class="contact-value">hello@librya.co.ke</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon"><i data-lucide="phone"></i></span>
+            <div>
+              <div class="contact-label">Phone</div>
+              <a href="tel:+254701519479" class="contact-value">+254 701 519 479</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon"><i data-lucide="map-pin"></i></span>
+            <div>
+              <div class="contact-label">Where we are</div>
+              <span class="contact-value">Nairobi, Kenya</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon"><i data-lucide="clock"></i></span>
+            <div>
+              <div class="contact-label">Hours</div>
+              <span class="contact-value">Mon – Fri · 8am – 5pm EAT</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="contact-note">
+          <i data-lucide="info" style="width:16px;height:16px;color:var(--primary)"></i>
+          <p>
+            Prefer a quick call? Leave a phone number in your message and
+            we'll ring you back during school hours.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap card">
+        <h2 style="margin:0 0 .25rem">Send a message</h2>
+        <p class="text-muted text-sm" style="margin:0 0 1.5rem">
+          One message is all we need. We'll come back to you directly.
+        </p>
+
+        <form class="enquiry "><div class="field"><label class="label" for="type">I would like to</label><select class="select" id="type" name="type"><option value="demo">Book a demo</option><option value="quote">Get a quote</option><option value="question">Ask a question</option></select></div><div class="contact-form-row"><div class="field"><label class="label" for="name">Your name</label><input class="input" id="name" name="name" type="text" required autocomplete="name"></div><div class="field"><label class="label" for="email">Email</label><input class="input" id="email" name="email" type="email" required autocomplete="email"></div></div><div class="field"><label class="label" for="school">School (optional)</label><input class="input" id="school" name="school" type="text" autocomplete="organization"></div><div class="field"><label class="label" for="message">Message</label><textarea class="textarea" id="message" name="message" rows="5" required></textarea></div><div class="send-row"><button type="submit" class="btn btn-primary btn-lg" value="whatsapp"><i data-lucide="message-circle"></i> Send on WhatsApp</button><button type="submit" class="btn btn-outline btn-lg" value="email"><i data-lucide="mail"></i> Send by email</button></div></form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+
+  .contact-info h1 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    line-height: 1.1; letter-spacing: -.02em;
+    margin: .35rem 0 1rem;
+  }
+  .contact-lead {
+    color: var(--muted-foreground);
+    font-size: .98rem; line-height: 1.65;
+    max-width: 46ch;
+  }
+
+  .contact-items {
+    list-style: none; padding: 0; margin: 2rem 0;
+    display: flex; flex-direction: column; gap: 1.1rem;
+  }
+  .contact-items li {
+    display: flex; align-items: flex-start; gap: .9rem;
+  }
+  .contact-icon {
+    width: 38px; height: 38px; border-radius: .55rem;
+    background: var(--primary-soft); color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 auto;
+  }
+  .contact-icon svg { width: 18px; height: 18px; }
+  .contact-label {
+    font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--muted-foreground);
+    font-weight: 700;
+  }
+  .contact-value {
+    display: block; font-size: .95rem; font-weight: 600;
+    color: var(--foreground); margin-top: .15rem;
+    text-decoration: none;
+  }
+  .contact-value:hover { color: var(--primary); }
+
+  .contact-note {
+    display: flex; align-items: flex-start; gap: .6rem;
+    padding: .9rem 1rem;
+    border-radius: .6rem;
+    background: var(--primary-soft);
+    border: 1px solid color-mix(in oklab, var(--primary) 15%, transparent);
+    font-size: .82rem; line-height: 1.5;
+    color: var(--foreground);
+  }
+  .contact-note p { margin: 0; }
+
+  .contact-form-wrap {
+    padding: 2rem;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-elevated);
+  }
+  .contact-form-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .contact-submit {
+    width: 100%; margin-top: .5rem;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 640px) {
+    .contact-form-row { grid-template-columns: 1fr; }
+    .contact-form-wrap { padding: 1.25rem; }
+  }
+</style>
+
+</main>
+
+
+<footer class="land-footer">
+  <div class="land-footer-inner">
+
+    <div class="land-footer-brand">
+      <img src="static/img/Logo.png" alt="Librya">
+      <p>A calm, offline-friendly library management system built for high schools.</p>
+    </div>
+
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="contact.html?type=demo">Book a demo</a></li>
+        <li><a href="contact.html?type=quote">Get a quote</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="accessibility.html">Accessibility Statement</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="land-footer-bottom">
+    <div class="land-footer-credit">
+      © <span data-year>2026</span> Librya · Powered by 
+      <a href="https://zirocreativeagency.co.ke" target="_blank" rel="noopener noreferrer" style="margin-left:4px">
+        <strong>Ziro Creative Agency</strong>
+      </a>
+    </div>
+
+    
+    <div class="land-socials">
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="static/js/lucide.min.js"></script>
+<script src="static/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://librya.co.ke/sitemap.xml
